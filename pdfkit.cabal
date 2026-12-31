@@ -1,0 +1,81 @@
+cabal-version: 1.12
+
+-- This file has been generated from package.yaml by hpack version 0.39.6.
+--
+-- see: https://github.com/sol/hpack
+
+name:           pdfkit
+version:        0.1.0.0
+description:    Minimal hand-rolled PDF writer: typed Document/Page/Element ADT rendered to PDF 1.4 bytes - A4 pages, base-14 fonts (WinAnsi), lines/rects/paths, JPEG/PNG image XObjects, a minimal SVG-subset renderer and invoice-style layout helpers
+author:         Riccardo Bertossa
+maintainer:     Riccardo Bertossa
+copyright:      2026 Riccardo Bertossa
+license:        MIT
+license-file:   LICENSE
+build-type:     Simple
+
+library
+  exposed-modules:
+      PdfKit
+      PdfKit.Types
+      PdfKit.Font
+      PdfKit.Font.WinAnsi
+      PdfKit.Render
+      PdfKit.Image
+      PdfKit.Svg
+      PdfKit.Svg.Matrix
+      PdfKit.Svg.PathData
+      PdfKit.Svg.Paint
+      PdfKit.Layout
+  other-modules:
+      Paths_pdfkit
+  hs-source-dirs:
+      src
+  default-extensions:
+      OverloadedStrings
+  ghc-options: -Wall -Wcompat -Widentities -Wincomplete-record-updates -Wincomplete-uni-patterns -Wmissing-export-lists -Wmissing-home-modules -Wpartial-fields -Wredundant-constraints -Wunused-imports -Werror
+  build-depends:
+      JuicyPixels ==3.3.*
+    , base >=4.7 && <5
+    , bytestring >=0.12.1.0 && <0.13
+    , containers >=0.6.8 && <0.8
+    , text >=2.1 && <3
+    , vector ==0.13.*
+    , xml-conduit ==1.10.*
+    , zlib ==0.7.*
+  default-language: Haskell2010
+
+test-suite pdfkit-tests
+  type: exitcode-stdio-1.0
+  main-is: Main.hs
+  other-modules:
+      FontSpec
+      ImageSpec
+      LayoutSpec
+      RenderSpec
+      SvgMatrixSpec
+      SvgPaintSpec
+      SvgPathDataSpec
+      SvgSpec
+      TypesSpec
+      ValidateSpec
+      Paths_pdfkit
+  hs-source-dirs:
+      test
+  default-extensions:
+      OverloadedStrings
+  ghc-options: -Wall -Wcompat -Widentities -Wincomplete-record-updates -Wincomplete-uni-patterns -Wmissing-export-lists -Wmissing-home-modules -Wpartial-fields -Wredundant-constraints -Wunused-imports -Werror -threaded -rtsopts -with-rtsopts=-N
+  build-depends:
+      JuicyPixels ==3.3.*
+    , base >=4.7 && <5
+    , bytestring
+    , containers
+    , directory
+    , hspec >=2.10 && <2.12
+    , pdfkit
+    , process
+    , text
+    , vector ==0.13.*
+    , xml-conduit ==1.10.*
+    , zlib ==0.7.*
+  default-language: Haskell2010

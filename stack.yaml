@@ -1,0 +1,29 @@
+# Stack configuration for the pdfkit package.
+#
+# The snapshot and the extra-deps below are pinned to exact versions for
+# reproducible builds. Do not trim or reorder the extra-deps entries.
+
+snapshot:
+  url: https://raw.githubusercontent.com/commercialhaskell/stackage-snapshots/master/nightly/2026/10/12.yaml
+
+# User packages to be built: just this package (the repo root).
+packages: [.]
+
+# Dependency packages pulled from upstream that are not in the snapshot,
+# pinned to exact versions for reproducible builds.
+extra-deps:
+# multi-containers fork: identical to upstream 0.2 but with the containers
+# bound widened to <0.8 (upstream caps at <0.7), so it builds against GHC
+# 9.12's boot containers-0.7 and there is a single containers unit-id.
+- git: https://github.com/rikigigi/multi-containers.git
+  commit: db40a3032c2974da6ccbc0bf48b99f6f9981dee4
+- Cabal-3.14.2.0
+- binary-0.8.9.3
+- parsec-3.1.18.0
+- Cabal-syntax-3.14.2.0
+- ghc-prof-flamegraph-0.2.0.1
+- password-3.1.1.0
+- password-types-1.0.1.0
+- qrcode-core-0.9.11
+- http-client-0.7.19
+- http-client-tls-0.4.0

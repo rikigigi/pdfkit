@@ -1,0 +1,73 @@
+name:                pdfkit
+version:             0.1.0.0
+license:             MIT
+author:              "Riccardo Bertossa"
+copyright:           "2026 Riccardo Bertossa"
+description:         "Minimal hand-rolled PDF writer: typed Document/Page/Element ADT rendered to PDF 1.4 bytes - A4 pages, base-14 fonts (WinAnsi), lines/rects/paths, JPEG/PNG image XObjects, a minimal SVG-subset renderer and invoice-style layout helpers"
+
+default-extensions:
+- OverloadedStrings
+
+ghc-options:
+- -Wall
+- -Wcompat
+- -Widentities
+- -Wincomplete-record-updates
+- -Wincomplete-uni-patterns
+- -Wmissing-export-lists
+- -Wmissing-home-modules
+- -Wpartial-fields
+- -Wredundant-constraints
+- -Wunused-imports
+- -Werror
+
+dependencies:
+- base >= 4.7 && < 5
+- bytestring >= 0.12.1.0 && < 0.13
+- text >= 2.1 && < 3
+# IntMap of the generated WinAnsi encode/width tables (PdfKit.Font.WinAnsi)
+- containers >= 0.6.8 && < 0.8
+# PNG decode to raw RGB samples for the image XObjects
+- JuicyPixels >= 3.3 && < 3.4
+# the storable vector of raw samples returned by JuicyPixels' imageData
+- vector >= 0.13 && < 0.14
+# FlateDecode of the raw RGB samples of PNG-sourced images
+- zlib >= 0.7 && < 0.8
+# the SVG-subset renderer of the vector logo
+- xml-conduit >= 1.10 && < 1.11
+
+library:
+  source-dirs: src
+  exposed-modules:
+  - PdfKit
+  - PdfKit.Types
+  - PdfKit.Font
+  - PdfKit.Font.WinAnsi
+  - PdfKit.Render
+  - PdfKit.Image
+  - PdfKit.Svg
+  - PdfKit.Svg.Matrix
+  - PdfKit.Svg.PathData
+  - PdfKit.Svg.Paint
+  - PdfKit.Layout
+
+tests:
+  pdfkit-tests:
+    main:                Main.hs
+    source-dirs:         test
+    ghc-options:
+    - -threaded
+    - -rtsopts
+    - -with-rtsopts=-N
+    dependencies:
+    - pdfkit
+    - hspec >= 2.10 && < 2.12
+    - bytestring
+    - text
+    - containers
+    # test fixtures: JPEG/PNG images generated in-memory (no binary fixtures)
+    - JuicyPixels >= 3.3 && < 3.4
+    # validating the generated PDFs with the real tools (pdfinfo/pdftotext/
+    # qpdf) when they are available on the machine
+    - process
+    - directory
